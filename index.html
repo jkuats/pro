@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FaceVision · Surveillance System</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0b0e14;
+            --bg-secondary: #131a22;
+            --bg-card: #1a232e;
+            --bg-input: #0f161f;
+            --text-primary: #f0f4fa;
+            --text-secondary: #94a3b8;
+            --accent: #6c5ce7;
+            --accent-hover: #5a4bd1;
+            --accent-glow: rgba(108, 92, 231, 0.25);
+            --border-color: #2a3645;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        a:hover {
+            color: var(--accent-hover);
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        /* ===== UTILITY ===== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+        .btn-danger {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+        }
+        .btn-success {
+            background: var(--success);
+            border-color: var(--success);
+            color: #fff;
+        }
+        .btn-success:hover {
+            background: #16a34a;
+            border-color: #16a34a;
+        }
+        .btn-outline {
+            background: transparent;
+            border-color: var(--border-color);
+        }
+        .btn-outline:hover {
+            background: var(--bg-card);
+        }
+        .btn-sm {
+            padding: 8px 18px;
+            font-size: 0.85rem;
+        }
+        .btn-lg {
+            padding: 16px 36px;
+            font-size: 1.05rem;
+        }
+        .btn-block {
+            width: 100%;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+        .badge-success {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--success);
+            border-color: rgba(34, 197, 94, 0.2);
+        }
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+        .badge-accent {
+            background: rgba(108, 92, 231, 0.15);
+            color: var(--accent);
+            border-color: rgba(108, 92, 231, 0.2);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            padding: 28px 32px;
+            transition: var(--transition);
+        }
+        .card:hover {
+            border-color: rgba(108, 92, 231, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 18px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .form-control::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        .alert {
+            padding: 14px 20px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+        .alert-success {
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: #86efac;
+        }
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+        .text-muted {
+            color: var(--text-secondary);
+        }
+        .mt-2 {
+            margin-top: 20px;
+        }
+        .mt-3 {
+            margin-top: 32px;
+        }
+        .mb-2 {
+            margin-bottom: 20px;
+        }
+        .gap-2 {
+            gap: 12px;
+        }
+        .flex {
+            display: flex;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .flex-between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* ===== HEADER / NAV ===== */
+        .navbar {
+            background: rgba(11, 14, 20, 0.92);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+        }
+        .navbar-brand i {
+            color: var(--accent);
+            font-size: 1.6rem;
+        }
+        .navbar-brand span {
+            color: var(--accent);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-links a {
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+        .nav-links a i {
+            margin-right: 6px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent), #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 620px;
+            margin: 0 auto 32px;
+        }
+        .hero .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            padding: 60px 0;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+        .section-sub {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-size: 1.05rem;
+        }
+
+        /* ===== DASHBOARD ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            border-color: rgba(108, 92, 231, 0.2);
+            transform: translateY(-2px);
+        }
+        .stat-card .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stat-card .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+        .stat-card .stat-icon {
+            float: right;
+            font-size: 1.8rem;
+            color: var(--accent);
+            opacity: 0.5;
+        }
+
+        /* ===== CAMERA / VIDEO ===== */
+        .video-wrapper {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border-color);
+            aspect-ratio: 16 / 9;
+            max-height: 540px;
+        }
+        .video-wrapper video,
+        .video-wrapper canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .video-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+        .video-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--bg-secondary);
+        }
+        .video-placeholder i {
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        /* ===== VERIFICATION ===== */
+        .verify-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .verify-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .verify-card:hover {
+            border-color: var(--accent);
+        }
+        .verify-card .preview {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: var(--radius-sm);
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        .verify-card .preview img,
+        .verify-card .preview canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .verify-card .preview .placeholder {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .verify-card .preview .placeholder i {
+            display: block;
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+            opacity: 0.3;
+        }
+        .verify-result {
+            text-align: center;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .verify-result.match {
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+        .verify-result.nomatch {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+        .verify-result .score {
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        /* ===== AUTH FORMS ===== */
+        .auth-container {
+            max-width: 440px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .auth-container .card {
+            padding: 40px 36px;
+        }
+        .auth-container .auth-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .auth-container .auth-sub {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+        }
+        .auth-container .auth-logo {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .grid-2,
+            .grid-3,
+            .verify-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .navbar .container {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                width: 100%;
+                justify-content: center;
+            }
+            .nav-links a {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+            .auth-container {
+                margin: 30px auto;
+            }
+            .auth-container .card {
+                padding: 28px 20px;
+            }
+            .section {
+                padding: 40px 0;
+            }
+            .verify-grid {
+                gap: 16px;
+            }
+        }
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+            .card {
+                padding: 20px 16px;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        .animate-delay-1 {
+            animation-delay: 0.1s;
+        }
+        .animate-delay-2 {
+            animation-delay: 0.2s;
+        }
+        .animate-delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        /* ===== LOADING SPINNER ===== */
+        .spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== TOGGLE ===== */
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .toggle-label input {
+            display: none;
+        }
+        .toggle-slider {
+            width: 44px;
+            height: 24px;
+            background: var(--bg-input);
+            border-radius: 50px;
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+        .toggle-slider::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: var(--text-secondary);
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: var(--transition);
+        }
+        .toggle-label input:checked+.toggle-slider {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        .toggle-label input:checked+.toggle-slider::after {
+            transform: translateX(20px);
+            background: #fff;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 24px 0;
+            margin-top: auto;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        .footer a {
+            color: var(--text-secondary);
+        }
+        .footer a:hover {
+            color: var(--accent);
+        }
+
+        /* ===== LANDMARK VIS ===== */
+        .landmark-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* ===== FILE INPUT STYLING ===== */
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* ===== SCROLL CONTAINER ===== */
+        .scroll-container {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <i class="fas fa-eye"></i>
+                Face<span>Vision</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="/" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="/dashboard"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                <a href="/verify"><i class="fas fa-fingerprint"></i> Verify</a>
+                <a href="#" id="authNavBtn" class="btn btn-primary btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE CONTENT ===== -->
+    <main id="app">
+        <!-- HERO -->
+        <section class="hero" id="homeHero">
+            <div class="container">
+                <div class="animate">
+                    <h1>Next‑Gen <span>Facial Intelligence</span></h1>
+                    <p>
+                        Real‑time face detection, landmark tracking, and identity verification
+                        powered by OpenCV, MediaPipe, and deep learning.
+                    </p>
+                    <div class="btn-group">
+                        <a href="/dashboard" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Launch Dashboard</a>
+                        <a href="/verify" class="btn btn-outline btn-lg"><i class="fas fa-shield-alt"></i> Verify Faces</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="section" style="padding-top:0;">
+            <div class="container">
+                <div class="grid-3">
+                    <div class="card animate animate-delay-1">
+                        <i class="fas fa-video" style="font-size:2.4rem;color:var(--accent);margin-bottom:12px;"></i>
+                        <h3>Live Detection</h3>
+                        <p class="text-muted" style="font-size:0.95rem;">
+                            Stream webcam feed with real‑time face bounding boxes and
+                            landmark overlays using MediaPipe.
+                        </p>
+                    </div>
+                    <div class="card animate animate-delay-2">
+                        <i class="fas fa-user-check" style="font-size:2.4rem;color:var(--success);margin-bottom:12px;"></i>
+                        <h3>Identity Verification</h3>
+                        <p class="text-muted" style="font-size:0.95rem;">
+                            Compare two face images with confidence scoring to determine
+                            if they belong to the same person.
+                        </p>
+                    </div>
+                    <div class="card animate animate-delay-3">
+                        <i class="fas fa-database" style="font-size:2.4rem;color:var(--warning);margin-bottom:12px;"></i>
+                        <h3>Enrolled Profiles</h3>
+                        <p class="text-muted" style="font-size:0.95rem;">
+                            Store facial encodings in a local SQLite database for
+                            fast lookup and re‑identification.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE DEMO -->
+        <section class="section" style="padding-top:0;">
+            <div class="container">
+                <div class="card">
+                    <div class="flex-between flex-wrap" style="margin-bottom:20px;">
+                        <div>
+                            <h2 class="section-title" style="font-size:1.6rem;margin-bottom:0;">Live Camera Feed</h2>
+                            <p class="text-muted" style="font-size:0.95rem;">Detected faces are boxed with landmark points</p>
+                        </div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <button class="btn btn-primary btn-sm" id="startCamBtn"><i class="fas fa-play"></i> Start</button>
+                            <button class="btn btn-danger btn-sm" id="stopCamBtn"><i class="fas fa-stop"></i> Stop</button>
+                            <button class="btn btn-outline btn-sm" id="snapshotBtn"><i class="fas fa-camera"></i> Snapshot</button>
+                        </div>
+                    </div>
+                    <div class="video-wrapper">
+                        <video id="webcam" autoplay playsinline></video>
+                        <canvas id="overlayCanvas" class="landmark-canvas"></canvas>
+                        <div class="video-placeholder" id="camPlaceholder">
+                            <i class="fas fa-video-slash"></i>
+                            <span>Camera not started</span>
+                        </div>
+                        <div class="video-overlay">
+                            <span class="badge badge-accent" id="faceCountBadge"><i class="fas fa-user"></i> 0 faces</span>
+                        </div>
+                    </div>
+                    <div style="margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="showLandmarks" checked />
+                            <span class="toggle-slider"></span>
+                            Show Landmarks
+                        </label>
+                        <label class="toggle-label">
+                            <input type="checkbox" id="showBoxes" checked />
+                            <span class="toggle-slider"></span>
+                            Show Boxes
+                        </label>
+                        <span class="badge" id="fpsBadge">FPS: --</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VERIFICATION QUICK -->
+        <section class="section" style="padding-top:0;">
+            <div class="container">
+                <div class="flex-between flex-wrap" style="margin-bottom:20px;">
+                    <div>
+                        <h2 class="section-title" style="font-size:1.6rem;margin-bottom:0;">Quick Verify</h2>
+                        <p class="text-muted" style="font-size:0.95rem;">Upload two images to check if they are the same person</p>
+                    </div>
+                    <a href="/verify" class="btn btn-outline btn-sm"><i class="fas fa-arrow-right"></i> Full Page</a>
+                </div>
+                <div class="verify-grid" id="quickVerifyGrid">
+                    <div class="verify-card" id="img1Card">
+                        <div class="preview" id="img1Preview">
+                            <div class="placeholder">
+                                <i class="fas fa-image"></i>
+                                <span>Image 1</span>
+                            </div>
+                        </div>
+                        <input type="file" id="img1Input" accept="image/*" style="display:none;" />
+                        <button class="btn btn-outline btn-sm btn-block" onclick="document.getElementById('img1Input').click()">
+                            <i class="fas fa-upload"></i> Upload
+                        </button>
+                    </div>
+                    <div class="verify-card" id="img2Card">
+                        <div class="preview" id="img2Preview">
+                            <div class="placeholder">
+                                <i class="fas fa-image"></i>
+                                <span>Image 2</span>
+                            </div>
+                        </div>
+                        <input type="file" id="img2Input" accept="image/*" style="display:none;" />
+                        <button class="btn btn-outline btn-sm btn-block" onclick="document.getElementById('img2Input').click()">
+                            <i class="fas fa-upload"></i> Upload
+                        </button>
+                    </div>
+                </div>
+                <div style="text-align:center;margin-top:16px;">
+                    <button class="btn btn-primary" id="quickVerifyBtn"><i class="fas fa-fingerprint"></i> Compare Faces</button>
+                    <div id="quickVerifyResult" class="verify-result" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p>
+                <i class="fas fa-shield-alt" style="color:var(--accent);"></i>
+                FaceVision &bull; Built with OpenCV, MediaPipe &amp; Flask
+                &bull; <a href="#" id="ethicalNote">Ethical Use</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // ============================================================
+        //  FRONTEND APPLICATION — FaceVision
+        // ============================================================
+
+        (function() {
+            'use strict';
+
+            // ---- DOM refs ----
+            const video = document.getElementById('webcam');
+            const overlay = document.getElementById('overlayCanvas');
+            const ctx = overlay.getContext('2d');
+            const placeholder = document.getElementById('camPlaceholder');
+            const faceCountBadge = document.getElementById('faceCountBadge');
+            const fpsBadge = document.getElementById('fpsBadge');
+            const startBtn = document.getElementById('startCamBtn');
+            const stopBtn = document.getElementById('stopCamBtn');
+            const snapshotBtn = document.getElementById('snapshotBtn');
+            const showLandmarks = document.getElementById('showLandmarks');
+            const showBoxes = document.getElementById('showBoxes');
+
+            const img1Input = document.getElementById('img1Input');
+            const img2Input = document.getElementById('img2Input');
+            const img1Preview = document.getElementById('img1Preview');
+            const img2Preview = document.getElementById('img2Preview');
+            const quickVerifyBtn = document.getElementById('quickVerifyBtn');
+            const quickVerifyResult = document.getElementById('quickVerifyResult');
+
+            const authNavBtn = document.getElementById('authNavBtn');
+
+            // ---- state ----
+            let stream = null;
+            let animationId = null;
+            let isRunning = false;
+            let lastTimestamp = 0;
+            let frameCount = 0;
+            let fps = 0;
+
+            // uploaded images as base64
+            let img1Data = null;
+            let img2Data = null;
+
+            // ---- API base ----
+            const API_BASE = window.location.origin + '/api';
+
+            // ---- helpers ----
+            function resizeCanvas() {
+                const rect = video.getBoundingClientRect();
+                overlay.width = rect.width;
+                overlay.height = rect.height;
+            }
+
+            // ---- camera ----
+            async function startCamera() {
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({
+                        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }
+                    });
+                    video.srcObject = stream;
+                    await video.play();
+                    placeholder.style.display = 'none';
+                    video.style.display = 'block';
+                    overlay.style.display = 'block';
+                    isRunning = true;
+                    resizeCanvas();
+                    processFrame();
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                } catch (err) {
+                    console.error('Camera error:', err);
+                    alert('Could not access camera. Please allow camera permissions.');
+                }
+            }
+
+            function stopCamera() {
+                if (stream) {
+                    stream.getTracks().forEach(t => t.stop());
+                    stream = null;
+                }
+                isRunning = false;
+                if (animationId) {
+                    cancelAnimationFrame(animationId);
+                    animationId = null;
+                }
+                video.style.display = 'none';
+                overlay.style.display = 'none';
+                placeholder.style.display = 'flex';
+                faceCountBadge.textContent = '0 faces';
+                fpsBadge.textContent = 'FPS: --';
+                ctx.clearRect(0, 0, overlay.width, overlay.height);
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            }
+
+            function takeSnapshot() {
+                if (!isRunning || !video.videoWidth) return;
+                const canvas = document.createElement('canvas');
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                const c = canvas.getContext('2d');
+                c.drawImage(video, 0, 0);
+                const link = document.createElement('a');
+                link.download = `snapshot_${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+
+            // ---- frame processing ----
+            async function processFrame() {
+                if (!isRunning) return;
+                const start = performance.now();
+
+                // draw video frame to canvas (for overlay)
+                ctx.drawImage(video, 0, 0, overlay.width, overlay.height);
+
+                // capture frame as JPEG for API
+                const captureCanvas = document.createElement('canvas');
+                captureCanvas.width = video.videoWidth;
+                captureCanvas.height = video.videoHeight;
+                const capCtx = captureCanvas.getContext('2d');
+                capCtx.drawImage(video, 0, 0);
+                const jpegData = captureCanvas.toDataURL('image/jpeg');
+
+                try {
+                    const resp = await fetch(API_BASE + '/detect', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ image: jpegData })
+                    });
+                    const data = await resp.json();
+
+                    // draw detections
+                    if (data.faces && data.faces.length > 0) {
+                        faceCountBadge.textContent = `${data.faces.length} faces`;
+                        const scaleX = overlay.width / video.videoWidth;
+                        const scaleY = overlay.height / video.videoHeight;
+
+                        data.faces.forEach(face => {
+                            // box
+                            if (showBoxes.checked) {
+                                const x = face.bbox.x * scaleX;
+                                const y = face.bbox.y * scaleY;
+                                const w = face.bbox.w * scaleX;
+                                const h = face.bbox.h * scaleY;
+                                ctx.strokeStyle = '#6c5ce7';
+                                ctx.lineWidth = 2.5;
+                                ctx.strokeRect(x, y, w, h);
+                                // label
+                                ctx.fillStyle = 'rgba(108,92,231,0.2)';
+                                ctx.fillRect(x, y - 24, w, 24);
+                                ctx.fillStyle = '#fff';
+                                ctx.font = '13px Inter, sans-serif';
+                                ctx.fillText(`face ${face.index+1}`, x + 6, y - 6);
+                            }
+
+                            // landmarks
+                            if (showLandmarks.checked && face.landmarks) {
+                                const lm = face.landmarks;
+                                ctx.fillStyle = '#fcd34d';
+                                for (let i = 0; i < lm.length; i++) {
+                                    const px = lm[i].x * scaleX;
+                                    const py = lm[i].y * scaleY;
+                                    ctx.beginPath();
+                                    ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+                                    ctx.fill();
+                                }
+                            }
+                        });
+                    } else {
+                        faceCountBadge.textContent = '0 faces';
+                    }
+                } catch (err) {
+                    // silently fail on network errors
+                }
+
+                // FPS
+                frameCount++;
+                const now = performance.now();
+                if (now - lastTimestamp >= 1000) {
+                    fps = frameCount;
+                    frameCount = 0;
+                    lastTimestamp = now;
+                    fpsBadge.textContent = `FPS: ${fps}`;
+                }
+
+                animationId = requestAnimationFrame(processFrame);
+            }
+
+            // ---- image upload preview ----
+            function handleImageUpload(input, previewEl, setData) {
+                const file = input.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const dataUrl = e.target.result;
+                    setData(dataUrl);
+                    previewEl.innerHTML = `<img src="${dataUrl}" alt="upload" />`;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            img1Input.addEventListener('change', function() {
+                handleImageUpload(this, img1Preview, (d) => { img1Data = d; });
+            });
+            img2Input.addEventListener('change', function() {
+                handleImageUpload(this, img2Preview, (d) => { img2Data = d; });
+            });
+
+            // ---- quick verify ----
+            quickVerifyBtn.addEventListener('click', async function() {
+                if (!img1Data || !img2Data) {
+                    quickVerifyResult.style.display = 'block';
+                    quickVerifyResult.className = 'verify-result nomatch';
+                    quickVerifyResult.innerHTML = 'Please upload both images.';
+                    return;
+                }
+                quickVerifyResult.style.display = 'block';
+                quickVerifyResult.className = 'verify-result';
+                quickVerifyResult.innerHTML = '<div class="spinner"></div> Comparing...';
+
+                try {
+                    const resp = await fetch(API_BASE + '/verify', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ image1: img1Data, image2: img2Data })
+                    });
+                    const data = await resp.json();
+                    if (data.match) {
+                        quickVerifyResult.className = 'verify-result match';
+                        quickVerifyResult.innerHTML = `
+                            <i class="fas fa-check-circle"></i> Match!
+                            <div class="score">Confidence: ${(data.confidence * 100).toFixed(1)}%</div>
+                        `;
+                    } else {
+                        quickVerifyResult.className = 'verify-result nomatch';
+                        quickVerifyResult.innerHTML = `
+                            <i class="fas fa-times-circle"></i> Not a match
+                            <div class="score">Confidence: ${(data.confidence * 100).toFixed(1)}%</div>
+                        `;
+                    }
+                } catch (err) {
+                    quickVerifyResult.className = 'verify-result nomatch';
+                    quickVerifyResult.innerHTML = 'Error: Could not reach server.';
+                }
+            });
+
+            // ---- controls ----
+            startBtn.addEventListener('click', startCamera);
+            stopBtn.addEventListener('click', stopCamera);
+            snapshotBtn.addEventListener('click', takeSnapshot);
+
+            // resize overlay on window resize
+            window.addEventListener('resize', () => {
+                if (isRunning) resizeCanvas();
+            });
+
+            // ---- auth nav ----
+            authNavBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                // simple toggle: show login modal or redirect
+                // For demo, redirect to login page
+                window.location.href = '/login';
+            });
+
+            // ---- ethical note ----
+            document.getElementById('ethicalNote').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert(
+                    '⚠️ Ethical Use Notice\n\n' +
+                    'FaceVision is a demonstration of computer vision technology.\n' +
+                    'Use responsibly: obtain consent, respect privacy, comply with laws.\n' +
+                    'Do not deploy for mass surveillance without legal authority.'
+                );
+            });
+
+            // ---- init ----
+            // Check login status on load
+            async function checkAuth() {
+                try {
+                    const resp = await fetch(API_BASE + '/me', {
+                        credentials: 'include'
+                    });
+                    if (resp.ok) {
+                        const user = await resp.json();
+                        authNavBtn.innerHTML = `<i class="fas fa-user"></i> ${user.username}`;
+                        authNavBtn.className = 'btn btn-outline btn-sm';
+                    }
+                } catch (_) { /* not logged in */ }
+            }
+            checkAuth();
+
+            console.log('🚀 FaceVision loaded. Ethical use only.');
+
+        })();
+    </script>
+</body>
+</html>
